@@ -1,0 +1,53 @@
+{
+  "name": "bartools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "test": "vitest run",
+    "postinstall": "patch-package && node scripts/localize-json-editor.mjs",
+    "test:browser": "node --experimental-strip-types scripts/smoke.ts",
+    "export:samples": "node --experimental-strip-types scripts/export-sample.ts"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6",
+    "@codemirror/lang-html": "^6",
+    "@codemirror/lang-sql": "^6",
+    "@codemirror/language": "^6",
+    "@codemirror/merge": "6.13.0",
+    "@codemirror/search": "^6",
+    "@codemirror/state": "^6",
+    "@codemirror/view": "^6",
+    "@codemirror/theme-one-dark": "^6",
+    "class-variance-authority": "^0.7",
+    "clsx": "^2",
+    "codemirror": "^6",
+    "gifenc": "1.0.3",
+    "gifuct-js": "2.1.2",
+    "html-minifier-terser": "7.2.0",
+    "jsondiffpatch": "0.7.7",
+    "lucide-vue-next": "^0",
+    "patch-package": "^8",
+    "prettier": "3.10.1",
+    "reka-ui": "^2",
+    "sql-formatter": "15.10.0",
+    "tailwind-merge": "^3",
+    "vanilla-jsoneditor": "3.13.1",
+    "vue": "^3.5",
+    "vue-router": "^4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1",
+    "@tailwindcss/vite": "^4",
+    "@types/node": "^22",
+    "@vitejs/plugin-vue": "^6",
+    "tailwindcss": "^4",
+    "typescript": "~5.9",
+    "vite": "8.4.0",
+    "vitest": "^4",
+    "vue-tsc": "^3"
+  }
+}

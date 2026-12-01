@@ -1,0 +1,42 @@
+<script setup lang="ts">
+import { onUnmounted, ref, watch } from 'vue'
+import { html } from '@codemirror/lang-html'
+import { Laptop, Smartphone, Tablet } from 'lucide-vue-next'
+import Button from '@/components/ui/Button.vue'
+import CodeEditor from '@/shared/editor/CodeEditor.vue'
+import ToolFeedback from '@/shared/ToolFeedback.vue'
+import { useDraft } from '@/shared/useDraft'
+
+const { value: source, warning } = useDraft('html-preview', 'source')
+const { value: width } = useDraft('html-preview', 'width', '100%')
+const language = html()
+const documentHtml = ref(source.value)
+let timer: ReturnType<typeof setTimeout> | undefined
+watch(source, value => {
+  clearTimeout(timer)
+  timer = setTimeout(() => { documentHtml.value = value }, 220)
+})
+onUnmounted(() => clearTimeout(timer))
+</script>
+
+<template>
+  <section class="tool-body">
+    <p class="notice">預覽可能對外連線。預覽中的程式無法存取工具箱的資料。</p>
+    <ToolFeedback :warning="warning" />
+    <div class="pane-grid">
+      <section class="pane"><h2 class="pane-head">原始 HTML</h2><CodeEditor v-model="source" label="原始 HTML" :language="language" /></section>
+      <section class="pane">
+        <header class="pane-head">
+          <h2>預覽</h2>
+          <div class="toolbar" role="group" aria-label="預覽寬度">
+            <Button size="icon" aria-label="手機 375px" title="手機 375px" :aria-pressed="width === '375px'" @click="width = '375px'"><Smartphone :size="15" /></Button>
+            <Button size="icon" aria-label="平板 768px" title="平板 768px" :aria-pressed="width === '768px'" @click="width = '768px'"><Tablet :size="15" /></Button>
+            <Button size="icon" aria-label="桌機 100%" title="桌機 100%" :aria-pressed="width === '100%'" @click="width = '100%'"><Laptop :size="15" /></Button>
+            <output aria-label="目前寬度">{{ width }}</output>
+          </div>
+        </header>
+        <div class="preview-scroll"><iframe title="HTML 預覽" sandbox="allow-scripts allow-modals allow-forms" :style="{ width }" :srcdoc="documentHtml"></iframe></div>
+      </section>
+    </div>
+  </section>
+</template>
