@@ -102,7 +102,7 @@ function handleFiles(selected: FileList | undefined) {
   media.value = { ...media.value, [mode]: next }
 }
 function preset(name: 'green' | 'gold' | 'ice') {
-  const pairs = { green: ['#ef2525', '#005b32'], gold: ['#5b2913', '#ffd37b'], ice: ['#ebf9ff', '#1d4268'] }
+  const pairs = { green: ['#ef4444', '#22c55e'], gold: ['#5b2913', '#ffd37b'], ice: ['#ebf9ff', '#1d4268'] }
   const [foreground, background] = pairs[name]
   Object.assign(settings.value, { foreground, background, transparent: false })
 }
@@ -207,7 +207,7 @@ function cancel() {
 
 <template>
   <section class="tool-body">
-    <div class="toolbar" role="group" aria-label="素材模式">
+    <div class="segmented" role="group" aria-label="素材模式">
       <Button v-for="mode in modes" :key="mode.id" :aria-pressed="settings.mode === mode.id" @click="setMode(mode.id)">
         <component :is="mode.icon" :size="16" />{{ mode.label }}
       </Button>
@@ -289,7 +289,7 @@ function cancel() {
         <header class="pane-head"><h2>即時預覽</h2><span>128 × 128 px</span></header>
         <div class="emoji-preview-body">
           <div class="emoji-stage"><img v-if="url" :src="url" alt="表情預覽" width="128" height="128" /><p v-else class="notice">{{ busy ? phase : '輸入文字或選擇素材' }}</p></div>
-          <div class="toolbar">
+          <div class="segmented" role="group" aria-label="Slack 背景">
             <Button :aria-pressed="!previewDark" @click="previewDark = false">Slack 淺色</Button>
             <Button :aria-pressed="previewDark" @click="previewDark = true">Slack 深色</Button>
           </div>
@@ -297,8 +297,8 @@ function cancel() {
             <span><img v-if="url" :src="url" alt="22 px 表情預覽" width="22" height="22" />22 px</span>
             <span><img v-if="url" :src="url" alt="44 px 表情預覽" width="44" height="44" />44 px</span>
           </div>
-          <div aria-live="polite">
-            <p class="notice" data-testid="file-size">{{ (bytes / 1000).toFixed(2) }} KB / 128 KB <template v-if="result">｜{{ result.frames }} 格</template></p>
+          <div class="size-plate" aria-live="polite">
+            <p class="size-figure" data-testid="file-size"><b>{{ (bytes / 1000).toFixed(2) }}</b> KB / 128 KB <template v-if="result">｜{{ result.frames }} 格</template></p>
             <progress class="emoji-progress" :value="bytes" :max="GIF_SIZE_LIMIT" aria-label="Slack 檔案大小上限"></progress>
             <p v-if="busy" class="notice">{{ phase }} <template v-if="progress">{{ progress.colors }} 色／{{ progress.frames }} 格</template></p>
             <p v-if="compressed && result" class="notice" data-testid="fit-summary">已壓縮至 {{ result.colors }} 色、{{ result.frames }} 格，內容 {{ result.size }} px。</p>

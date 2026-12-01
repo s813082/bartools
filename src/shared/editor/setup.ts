@@ -1,7 +1,8 @@
 import { basicSetup } from 'codemirror'
 import { EditorState } from '@codemirror/state'
 import { EditorView } from '@codemirror/view'
-import { oneDark } from '@codemirror/theme-one-dark'
+import { syntaxHighlighting } from '@codemirror/language'
+import { oneDarkHighlightStyle } from '@codemirror/theme-one-dark'
 
 export const editorPhrases = EditorState.phrases.of({
   'Find': '尋找', 'Replace': '取代', 'next': '下一個', 'previous': '上一個',
@@ -14,12 +15,15 @@ export const editorPhrases = EditorState.phrases.of({
 })
 
 const commonTheme = EditorView.theme({
-  '&': { backgroundColor: 'var(--card)', color: 'var(--foreground)' },
-  '.cm-gutters': { backgroundColor: 'var(--muted)', color: 'var(--muted-foreground)', borderColor: 'var(--border)' },
-  '.cm-content': { caretColor: 'var(--foreground)', paddingBlock: '7px' },
-  '.cm-activeLine, .cm-activeLineGutter': { background: 'var(--primary-soft)' },
-  '&.cm-focused': { outline: '2px solid var(--ring)', outlineOffset: '-2px' },
+  '&': { backgroundColor: 'var(--color-paper-3)', color: 'var(--color-ink)' },
+  '.cm-gutters': { backgroundColor: 'var(--color-paper-2)', color: 'var(--color-muted)', borderColor: 'var(--color-ink)', borderRightWidth: 'var(--rule-bar)' },
+  '.cm-content': { caretColor: 'var(--color-accent)', paddingBlock: 'var(--space-xs)' },
+  '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--color-accent)' },
+  '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection': { background: 'color-mix(in oklch, var(--color-accent) 24%, var(--color-paper-3))' },
+  '.cm-panels': { backgroundColor: 'var(--color-paper-2)', color: 'var(--color-ink)' },
+  '.cm-activeLine, .cm-activeLineGutter': { background: 'var(--color-paper-2)' },
+  '&.cm-focused': { outline: '2px solid var(--color-focus)', outlineOffset: '-2px' },
 })
 
 export const editorSetup = [basicSetup, editorPhrases, commonTheme]
-export const editorTheme = () => document.documentElement.classList.contains('dark') ? oneDark : []
+export const editorTheme = () => document.documentElement.classList.contains('dark') ? syntaxHighlighting(oneDarkHighlightStyle) : []

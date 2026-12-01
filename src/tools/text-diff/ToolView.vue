@@ -187,18 +187,22 @@ function allowDrop(event: DragEvent) {
 <template>
   <section class="tool-body">
     <div class="toolbar">
-      <Button :aria-pressed="layout === 'split'" @click="layout = 'split'">並排</Button>
-      <Button :aria-pressed="layout === 'unified'" @click="layout = 'unified'">單欄</Button>
-      <Button size="icon" aria-label="上一處差異" title="上一處差異" :disabled="!stats.count" @click="jump(-1)"><ArrowUp :size="15" /></Button>
-      <output class="notice" aria-label="差異位置">{{ current + 1 }} / {{ stats.count }}</output>
-      <Button size="icon" aria-label="下一處差異" title="下一處差異" :disabled="!stats.count" @click="jump(1)"><ArrowDown :size="15" /></Button>
+      <div class="segmented" role="group" aria-label="檢視方式">
+        <Button :aria-pressed="layout === 'split'" @click="layout = 'split'">並排</Button>
+        <Button :aria-pressed="layout === 'unified'" @click="layout = 'unified'">單欄</Button>
+      </div>
+      <div class="segmented" role="group" aria-label="差異跳轉">
+        <Button size="icon" aria-label="上一處差異" title="上一處差異" :disabled="!stats.count" @click="jump(-1)"><ArrowUp :size="15" /></Button>
+        <Button size="icon" aria-label="下一處差異" title="下一處差異" :disabled="!stats.count" @click="jump(1)"><ArrowDown :size="15" /></Button>
+      </div>
+      <output class="plate" aria-label="差異位置"><b>{{ current + 1 }}</b> / {{ stats.count }}</output>
       <Button @click="swap"><ArrowLeftRight :size="15" />交換左右</Button>
       <label><input v-model="ignoreSpace" type="checkbox" />忽略空白</label>
       <label><input v-model="ignoreCase" type="checkbox" />忽略大小寫</label>
       <label><input v-model="collapse" type="checkbox" />只看差異</label>
       <label>格式化後比對<select v-model="format"><option value="">原始文本</option><option value="sql">SQL</option><option value="json">JSON</option></select></label>
-      <output class="notice" aria-label="增減行數">新增 {{ stats.added }} 行｜刪除 {{ stats.removed }} 行</output>
       <Button @click="clear">清空</Button>
+      <output class="plate toolbar-figures" aria-label="增減行數">新增 <b>{{ stats.added }}</b> 行｜刪除 <b>{{ stats.removed }}</b> 行</output>
     </div>
     <ToolFeedback :error="error" :warning="leftWarning || rightWarning" :status="busy ? '正在格式化副本…' : ''" />
     <input ref="fileLeft" type="file" hidden @change="loadFile('left', fileLeft?.files?.[0]); if (fileLeft) fileLeft.value = ''" />

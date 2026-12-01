@@ -37,7 +37,7 @@ export interface Settings {
   clipLength: number
 }
 export const defaults: Settings = {
-  mode: 'text', font: '', weight: 700, foreground: '#2a654e', background: '#fbf4df', transparent: true,
+  mode: 'text', font: '', weight: 700, foreground: '#ef4444', background: '#22c55e', transparent: false,
   outline: false, outlineColor: '#19141e', gradient: false, gradientColor: '#ee7956', shadow: 'none',
   horizontal: 'center', verticalAlign: 'middle', layout: 'per-line', vertical: false,
   carousel: false, split: 'character', duration: 400, finalExtra: 200, effects: [],

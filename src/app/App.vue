@@ -31,6 +31,7 @@ const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
 
 watch(theme, value => {
   document.documentElement.classList.toggle('dark', value === 'dark')
+  document.documentElement.dataset.mode = value
   document.documentElement.style.colorScheme = value
 }, { immediate: true, flush: 'sync' })
 watch(query, () => { selected.value = 0 })

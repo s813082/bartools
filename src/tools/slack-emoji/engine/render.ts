@@ -12,7 +12,7 @@ export function renderFrame(ctx: CanvasRenderingContext2D, source: Source, setti
   const effect = effectState(settings.effects, time, progress, size)
   ctx.clearRect(0, 0, size, size)
   if (typeof source === 'string' && !settings.transparent) {
-    ctx.fillStyle = color(settings.background, '#fbf4df')
+    ctx.fillStyle = color(settings.background, '#22c55e')
     ctx.fillRect(0, 0, size, size)
   }
   ctx.save()
@@ -29,7 +29,7 @@ export function renderFrame(ctx: CanvasRenderingContext2D, source: Source, setti
     }
     ctx.drawImage(source, -size / 2, -size / 2)
   } else {
-    const front = effect.hue === undefined ? color(settings.foreground, '#2a654e') : 'hsl(' + effect.hue + ' 90% 51%)'
+    const front = effect.hue === undefined ? color(settings.foreground, '#ef4444') : 'hsl(' + effect.hue + ' 90% 51%)'
     if (settings.gradient) {
       const gradient = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2)
       gradient.addColorStop(0, front)
