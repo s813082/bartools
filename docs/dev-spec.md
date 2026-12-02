@@ -42,6 +42,9 @@ npm run build
 | HTML 預覽 | 220ms 等待後以 `srcdoc` 預覽。iframe 使用 `allow-scripts allow-modals allow-forms`，保持獨立來源。允許預覽發出外部請求。375px、768px 與 100% 寬度在欄內捲動。 |
 | 文本比對 | `MergeView` 提供並排輸入，`unifiedMergeView` 提供單欄差異。忽略空白會折疊行內空白並去除行首尾空白，保留換行。忽略大小寫與格式化皆只修改比對副本。 |
 | Slack Emoji GIF 工房 | `engine/` 處理素材載入、時間軸、直書、特效及畫布。GIF 透過 `gifuct-js@2.1.2` 解碼並依清除、還原規則合成。影片依指定時間逐格 seek，片段最長 5 秒。搭配 `gifenc@1.0.3` 的 Worker 依序合併影格、降色、抽樣、縮小內容。 |
+| 編碼轉換（0.3.0） | `encode/codec.ts` 為純函式。URL 用 `encodeURIComponent`／`encodeURI`；Unicode 跳脫還原 `\uXXXX`、`\u{X}`、`&#x;`、`&#;`；ASCII 支援碼位或 UTF-8 位元組、十／十六／二進位與 0–127 對照表。Base64 編碼限 UTF-8／ASCII／ISO-8859-1，解碼另以 `TextDecoder` 支援 Big5、GBK、Shift_JIS、EUC-KR；選項含 LF／CRLF、逐行、76 字元分行與 URL-safe（逐行與分行互斥）。只處理文字，不做檔案。 |
+| 單位轉換（0.3.0） | `unit-convert/units.ts` 以各類別基準單位的係數換算（時間＝秒、長度＝公尺、重量＝公斤、面積＝平方公尺、體積＝公升、資料量＝位元組）。月＝30 日、年＝365 日為近似值並於畫面標註；1 坪＝400/121 平方公尺、1 台斤＝0.6 公斤。數值最多 12 位有效數字，避免浮點雜訊。 |
+| 日期計算（0.3.0） | `date-calc/calc.ts` 把年月日時分秒當成 UTC 欄位的「牆上時間」計算，因此相差與加減不受時區、日光節約影響；年月日拆解遇月底時取月底。工作日只排除週六日，另可貼入假日（不含補班日）。時區只影響「現在」與 Unix 時間戳互轉。 |
 
 GIF 以 10ms 量化並累加省略影格的時間。文字輪播與多圖的抽樣保留各分格第一格。GIF 透明槽位固定為 0，縮小的內容置中繪於 128×128 的透明畫布。Google Fonts 只請求已選字型與字重，將輸入文字留在本機 `document.fonts.load` 做覆蓋檢查，載入完成後再繪圖。
 

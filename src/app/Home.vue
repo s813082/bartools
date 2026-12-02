@@ -16,7 +16,7 @@ const board = (Object.keys(categories) as (keyof typeof categories)[]).flatMap(c
   <section v-else class="home">
     <div class="home-intro">
       <h1>個人工具箱</h1>
-      <p>整理程式碼、比對文本，或做一張 Slack 表情。</p>
+      <p>整理程式碼、比對文本、換算單位與日期，或做一張 Slack 表情。</p>
     </div>
     <nav class="board" aria-label="全部工具">
       <div class="board-head" aria-hidden="true"><span>分類</span><span>工具</span><span>用途</span><span class="board-route">路徑</span></div>
