@@ -1,9 +1,14 @@
 // Cloudflare Workers 靜態網站設定：由 Workers Builds（GitHub push 觸發）自動部署，禁止手動 wrangler deploy
 {
   "name": "bartools",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  // 正式網域 tools.barstudio.dev 隨 Git 部署生效；舊 workers.dev 由 worker.js 301 轉過去
+  "routes": [{ "pattern": "tools.barstudio.dev", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "not_found_handling": "single-page-application"
   }
 }
