@@ -2,6 +2,8 @@
 {
   "name": "bartools",
   "main": "worker.js",
+  // 設了 routes 之後 workers_dev 預設會關閉，必須明確開啟，舊網址才有機會被 worker.js 轉址
+  "workers_dev": true,
   "compatibility_date": "2026-11-01",
   // 正式網域 tools.barstudio.dev 隨 Git 部署生效；舊 workers.dev 由 worker.js 301 轉過去
   "routes": [{ "pattern": "tools.barstudio.dev", "custom_domain": true }],
